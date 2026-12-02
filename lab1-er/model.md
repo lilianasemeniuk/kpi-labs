@@ -13,11 +13,15 @@ erDiagram
         string name "назва"
         string type "звичайний / VIP"
     }
+    SEAT_CATEGORY["Категорія місця"] {
+        int id PK
+        string name "назва"
+        decimal price "ціна"
+    }
     SEAT["Місце"] {
         int id PK
         int row "ряд"
         int number "номер"
-        string type "звичайне / VIP"
     }
     SESSION["Сеанс"] {
         int id PK
@@ -41,11 +45,13 @@ erDiagram
     }
     TICKET["Квиток"] {
         int id PK
-        decimal price "ціна"
+        decimal price "ціна з урахуванням знижок"
         string status "заброньований / оплачений / повернений / використаний"
+        datetime reserved_at "час бронювання"
     }
 
     HALL ||--|{ SEAT : "має"
+    SEAT_CATEGORY ||--|{ SEAT : "визначає ціну"
     FILM ||--o{ SESSION : "показується на"
     HALL ||--o{ SESSION : "проходить у"
     VIEWER ||--o{ PURCHASE : "робить"
