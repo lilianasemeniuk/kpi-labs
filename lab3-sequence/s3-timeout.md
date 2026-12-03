@@ -7,10 +7,9 @@ sequenceDiagram
     participant TS as TicketService
     participant PUR as PurchaseService
 
-    TIMER->>+TS: checkReservation(purchaseId)
-    TS->>+PUR: getPaymentStatus(purchaseId)
-    PUR-->>-TS: status = «очікує оплати»
-
+    TIMER->>+TS: checkReservation(ticketId)
+    TS->>+PUR: getPaymentStatus(ticketId)
+    PUR-->>-TS: purchaseId, status = «очікує оплати»
     alt оплату не отримано
         loop для кожного квитка покупки
             TS->>TS: setTicketStatus(«скасований»)
