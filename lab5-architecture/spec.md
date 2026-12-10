@@ -35,7 +35,7 @@
 |---|---|---|
 | API | REST API для UI | ISchedule, IReservation, IPricing, IPurchase, IAccount |
 | ScheduleService | ISchedule | IDataAccess |
-| TicketService | IReservation, ITicketQuery | ISchedule, ITimer, IDataAccess |
+| TicketService | IReservation, ITicketQuery | ISchedule, ITimer, IPurchase, IDataAccess |
 | PricingService | IPricing | ITicketQuery, IAccount, IDataAccess |
 | PurchaseService | IPurchase, IPaymentCallback | IReservation, IPayment, IEmail, IDataAccess |
 | AccountService | IAccount | IStudentRegistry, IDataAccess |
