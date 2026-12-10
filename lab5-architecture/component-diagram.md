@@ -70,6 +70,8 @@ flowchart TB
     PRC -.-> iAcc
     PUR -.-> iRes
     TMR -.-> iRes
+    TKT -.-> iPur
+    PRC -.-> ISch
 
     %% зовнішні інтеграції
     PAY --- iPay
